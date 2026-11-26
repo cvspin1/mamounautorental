@@ -1,0 +1,397 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MAMOUN AUTO RENTAL — Location de voitures à Casablanca</title>
+<meta name="description" content="MAMOUN AUTO RENTAL : location de voitures de qualité à Casablanca. Transferts aéroport gratuits, livraison partout au Maroc, service 24/7.">
+<link rel="icon" href="images/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Archivo:wght@600;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#08080a;--surf:#121214;--surf2:#18181b;--line:#2a2a2f;--ink:#f3f3f1;--mut:#8f8f98;--gold:#FFB400;--hot:#ff3d00;--wa:#25D366;color-scheme:dark;--cut:polygon(0 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;background:var(--bg)}
+body{margin:0;font:16px/1.6 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden}
+h1,h2,h3,.brand{font-family:Oswald,Impact,sans-serif;text-transform:uppercase;line-height:1;letter-spacing:.01em;font-weight:700}
+h2{font-size:clamp(2.2rem,6vw,3.6rem);margin:0 0 .6rem}
+h2::before{content:"";display:inline-block;width:.5em;height:.14em;background:var(--gold);margin-inline-end:.35em;vertical-align:middle;transform:skewX(-30deg)}
+a{color:inherit}:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.sub{color:var(--mut);margin:0 0 2rem;max-width:36em}
+.bar{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:1rem;padding:.55rem 1.25rem;background:rgba(8,8,10,.88);backdrop-filter:blur(12px);border-bottom:2px solid var(--gold)}
+.brand{display:flex;align-items:center;gap:.6rem;text-decoration:none;margin-inline-end:auto;font-size:1.4rem}
+.brand img{height:44px;width:44px;border-radius:50%;box-shadow:0 0 0 2px var(--gold)}.brand b{color:var(--gold)}
+.bar nav{display:none;gap:1.6rem;font:600 .95rem Oswald;text-transform:uppercase;letter-spacing:.08em}.bar nav a{text-decoration:none;color:var(--mut)}.bar nav a:hover{color:var(--gold)}
+.lang{display:flex;border:1px solid var(--line)}
+.lang button{border:0;background:none;padding:.35rem .8rem;font:700 .8rem Oswald;cursor:pointer;color:var(--mut)}
+.lang button[aria-pressed=true]{background:var(--gold);color:#111}
+.hero{position:relative;max-width:1180px;margin:0 auto;padding:2.5rem 1.25rem 1rem;display:grid;gap:1rem;align-items:center}
+.hero::before{content:"";position:absolute;inset:0 -100vw;background:repeating-linear-gradient(115deg,transparent 0 46px,rgba(255,180,0,.05) 46px 48px);pointer-events:none;z-index:-1}
+.tagline{display:inline-flex;gap:.6rem;align-items:center;font:600 .9rem Oswald;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+.tagline i{width:18px;height:3px;background:var(--hot);transform:skewX(-30deg)}
+.hero h1{font-size:clamp(3rem,9vw,6.4rem);margin:.5rem 0 1rem;animation:slam .7s cubic-bezier(.2,.9,.2,1) both}
+.hero h1 em{font-style:normal;color:transparent;-webkit-text-stroke:2px var(--gold)}
+.hero p{color:#b9b9bf;max-width:30em;margin:0 0 1.6rem}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem}
+.btn{display:inline-block;text-align:center;border:0;padding:.9rem 1.7rem;font:700 1rem Oswald;text-transform:uppercase;letter-spacing:.08em;background:var(--gold);color:#111;text-decoration:none;cursor:pointer;clip-path:var(--cut);transition:transform .15s,background .15s}
+.btn:hover{transform:translateX(4px) skewX(-6deg);background:#ffc933}
+.btn.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--gold);clip-path:none}.btn.out:hover{background:rgba(255,180,0,.12)}
+.btn.wa{background:var(--wa);color:#05260f;width:100%;font-size:1.1rem;padding:1.05rem}.btn.wa:hover{background:#3fe37c}
+/* scene: slab + tachometer */
+.scene{position:relative;min-height:clamp(270px,48vw,420px);display:grid;place-items:end center;cursor:pointer;padding:1rem 1rem 1.6rem}
+.sky{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.trail{animation:flow 1s linear infinite}
+.plane{fill:#fff;filter:drop-shadow(0 0 6px rgba(255,138,43,.9))}
+.pane{position:relative;width:min(80%,450px);aspect-ratio:16/10;border-radius:26px;background:linear-gradient(160deg,#fff,#e4e4ea);overflow:hidden;display:grid;place-items:center;box-shadow:0 30px 60px -30px #000}
+.pane img{width:92%;mix-blend-mode:multiply;animation:arrive 1.3s cubic-bezier(.2,.9,.25,1) both,bob 3s 1.3s ease-in-out infinite}
+.live{position:absolute;left:.6rem;bottom:.2rem;display:flex;align-items:center;gap:.5rem;background:#111;border:2px dashed var(--red);border-radius:12px;padding:.4rem .9rem;font:800 .82rem Archivo,sans-serif;text-transform:uppercase;letter-spacing:.04em;color:#fff;animation:drop .8s 1s cubic-bezier(.3,1.4,.4,1) both}
+.live::before{content:"✈";color:var(--red)}
+.hint{position:absolute;left:.4rem;top:.4rem;z-index:3;font:600 .72rem Inter;color:var(--mut);background:#000;border:1px solid var(--line);border-radius:999px;padding:.2rem .75rem}
+.scene.again *{animation:none!important}
+@keyframes flow{to{stroke-dashoffset:-26}}
+@keyframes arrive{0%{transform:translateX(90px) scale(.85);opacity:0;filter:blur(6px)}100%{transform:none;opacity:1;filter:none}}
+@keyframes bob{50%{transform:translateY(-4px)}}
+@keyframes drop{0%{transform:translateY(40px);opacity:0}100%{transform:none;opacity:1}}
+@keyframes slam{0%{opacity:0;transform:translateY(24px)}100%{opacity:1;transform:none}}
+.marquee{overflow:hidden;background:var(--gold);color:#111;transform:skewY(-1.5deg);margin:2rem 0 1rem;direction:ltr}
+#mq{display:flex;width:max-content;animation:mq 30s linear infinite}
+#mq span{font:700 1.5rem Oswald;text-transform:uppercase;letter-spacing:.12em;padding:.35rem 1.5rem;white-space:nowrap}
+#mq span::after{content:"//";margin-left:3rem;color:var(--hot)}
+@keyframes mq{to{transform:translateX(-50%)}}
+.wrap{max-width:1180px;margin:0 auto;padding:clamp(3rem,8vw,5rem) 1.25rem}
+select,input:not([type=checkbox]){width:100%;padding:.85rem 1rem;font:inherit;border:1px solid var(--line);background:#0c0c0e;color:var(--ink)}
+select:focus,input:focus{border-color:var(--gold);outline:none;box-shadow:0 0 0 3px rgba(255,180,0,.2)}
+.rv{opacity:0;transform:translateX(-34px) skewX(-5deg)}
+.rv.in{opacity:1;transform:none;transition:opacity .6s var(--d,0ms),transform .6s var(--d,0ms)}
+.chips{display:flex;gap:.5rem;overflow-x:auto;margin-bottom:1.6rem}
+.chips button{flex:none;border:2px solid var(--line);background:none;color:var(--mut);padding:.4rem 1.2rem;font:600 .95rem Oswald;text-transform:uppercase;letter-spacing:.06em;cursor:pointer;transform:skewX(-10deg);transition:.2s}
+.chips button:hover{border-color:var(--gold);color:var(--gold)}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:#111}
+.grid{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.car{background:var(--surf);border:1px solid var(--line);display:flex;flex-direction:column;position:relative;clip-path:var(--cut);transition:transform .25s,background .25s}
+.car::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:4px;background:var(--gold);transform:scaleY(0);transform-origin:top;transition:transform .35s;z-index:3}
+.car:hover{transform:translateY(-6px);background:var(--surf2)}.car:hover::before{transform:scaleY(1)}
+.ph{position:relative;aspect-ratio:16/10;background:linear-gradient(160deg,#fff,#d9d9de);overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:contain;padding:.6rem;mix-blend-mode:multiply;transition:transform .6s}.car:hover .ph img{transform:scale(1.08) translateX(10px)}
+.tag{position:absolute;top:0;inset-inline-start:0;z-index:2;background:var(--gold);color:#111;padding:.15rem 1rem .15rem .8rem;font:700 .75rem Oswald;letter-spacing:.14em;text-transform:uppercase;clip-path:polygon(0 0,100% 0,88% 100%,0 100%)}
+.body{padding:1.2rem 1.4rem 1.6rem;display:flex;flex-direction:column;gap:.8rem;flex:1}
+.car h3{margin:0;font-size:1.6rem}
+.specs{display:flex;flex-wrap:wrap;gap:.4rem}.specs span{border:1px solid var(--line);padding:.05rem .65rem;color:var(--mut);font-size:.78rem;text-transform:uppercase;letter-spacing:.05em}
+.price{margin-top:auto;padding-top:.8rem;border-top:1px solid var(--line)}.price strong{font:700 2.3rem Oswald;color:var(--gold)}.price small{color:var(--mut)}
+.car .btn{width:100%}
+.three{display:grid;gap:1.2rem;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.why{background:var(--surf);border:1px solid var(--line);padding:1.6rem;clip-path:var(--cut)}
+.why b{display:block;font:700 3.6rem Oswald;color:transparent;-webkit-text-stroke:1.5px var(--gold);line-height:1;margin-bottom:.6rem}
+.why h3{margin:0 0 .4rem;font-size:1.4rem}.why p{margin:0;color:var(--mut)}
+#book{max-width:none;background:linear-gradient(rgba(8,8,10,.9),rgba(8,8,10,.96)),repeating-linear-gradient(115deg,#111 0 30px,#0b0b0d 30px 60px);border-block:1px solid var(--line)}
+.form{max-width:660px;margin:0 auto;display:grid;gap:1.1rem;background:var(--surf);border-top:4px solid var(--gold);padding:clamp(1.25rem,4vw,2.2rem)}
+.form h2{margin:0}.form label{display:grid;gap:.4rem;font:600 .85rem Oswald;text-transform:uppercase;letter-spacing:.08em;color:#cfcfd4}
+.two{display:grid;gap:1.1rem;grid-template-columns:1fr 1fr}
+.sum{margin:0;background:#0c0c0e;border:1px solid var(--line);padding:1rem 1.1rem;display:grid;gap:.4rem}
+.sum div{display:flex;justify-content:space-between;gap:1rem}.sum dt{color:var(--mut)}.sum dd{margin:0;font-weight:600}
+.sum .tot{border-top:1px solid var(--line);padding-top:.6rem;align-items:baseline}.tot dd{font:700 2.2rem Oswald;color:var(--gold)}
+.err{color:#ff8a65;margin:0;font-weight:600}.small{margin:0;color:var(--mut);font-size:.83rem}
+.cols{display:grid;gap:2.5rem}
+.terms{display:grid;gap:.7rem;margin:0;padding-inline-start:1.2rem;color:var(--mut)}.terms li::marker{color:var(--gold)}.terms b{color:var(--ink)}
+details{background:var(--surf);border-inline-start:3px solid var(--line);padding:.9rem 1.1rem;margin-bottom:.6rem}
+summary{font:600 1.05rem Oswald;text-transform:uppercase;letter-spacing:.04em;cursor:pointer}details[open]{border-color:var(--gold)}details[open] summary{color:var(--gold)}details p{margin:.6rem 0 0;color:var(--mut)}
+.loc{display:flex;flex-wrap:wrap;gap:1.2rem 2rem;align-items:center;justify-content:space-between;padding:1.8rem;background:var(--surf);border-inline-start:6px solid var(--gold)}
+.loc h2{margin:0;font-size:2.2rem}.loc h2::before{display:none}.loc p{margin:.3rem 0 0;color:var(--mut)}.acts{display:flex;flex-wrap:wrap;gap:.6rem}
+.foot{display:flex;flex-wrap:wrap;gap:.5rem 1.5rem;justify-content:center;padding:2rem 1rem 6rem;border-top:1px solid var(--line);color:var(--mut);font-size:.9rem}.foot a:hover{color:var(--gold)}
+.fab{position:fixed;right:1.1rem;bottom:1.1rem;z-index:30;width:58px;height:58px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px -8px #000}
+.fab svg{width:30px;height:30px;fill:#fff}
+[dir=rtl] body,[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .brand,[dir=rtl] .btn,[dir=rtl] nav,[dir=rtl] .chips button,[dir=rtl] .tag,[dir=rtl] summary,[dir=rtl] .form label,[dir=rtl] .price strong,[dir=rtl] .tot dd,[dir=rtl] .why b,[dir=rtl] .hint,[dir=rtl] .tagline{font-family:Tajawal,"Segoe UI",Tahoma,sans-serif;letter-spacing:0;text-transform:none}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{line-height:1.25}
+[dir=rtl] .tag{clip-path:polygon(0 0,100% 0,100% 100%,12% 100%)}
+[dir=rtl] .chips button,[dir=rtl] .btn:hover{transform:none}
+[dir=rtl] .rv{transform:translateX(34px) skewX(5deg)}[dir=rtl] .rv.in{transform:none}
+@media(min-width:860px){.bar nav{display:flex}.hero{grid-template-columns:1fr 1.1fr;padding-top:3.5rem}.cols{grid-template-columns:1fr 1fr;gap:4rem}}
+@media(max-width:520px){.two{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,::before,::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+/* ---- BTM re-skin: rounded, red, sentence case ---- */
+body{font-family:Inter,system-ui,sans-serif}
+:root{--gold:#ff3a47;--red:#e11d2e;--cut:none}
+h1,h2,h3,.brand{font-family:Archivo,system-ui,sans-serif;text-transform:none;letter-spacing:-.02em;font-weight:800}
+h2{font-size:clamp(1.9rem,5vw,2.8rem)}
+h2::before{width:.38em;height:.38em;border-radius:50%;background:var(--red);transform:none;margin-inline-end:.4em}
+.bar{border-bottom:1px solid var(--line)}.brand img{box-shadow:0 0 0 2px var(--red)}.brand b{color:var(--red)}
+.bar nav{font:500 .92rem Inter;text-transform:none;letter-spacing:0}
+.lang{border-radius:999px;overflow:hidden}.lang button{font-family:Inter}.lang button[aria-pressed=true]{background:var(--red);color:#fff}
+.hero::before{display:none}.tagline{font:600 .8rem Inter;letter-spacing:.14em}.tagline i{width:6px;height:6px;border-radius:50%;background:var(--red);transform:none}
+.hero h1{font-size:clamp(2.4rem,6vw,4.4rem);line-height:1.05}.hero h1 em{color:var(--red);-webkit-text-stroke:0}
+.btn{clip-path:none;border-radius:999px;background:var(--red);color:#fff;font:700 .98rem Archivo,sans-serif;text-transform:none;letter-spacing:0;padding:.9rem 1.6rem}
+.btn:hover{transform:translateY(-2px);background:#f0273a;box-shadow:0 14px 28px -12px rgba(225,29,46,.8)}
+.btn.out{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px #3a3a40}.btn.out:hover{background:#1a1a1d;box-shadow:inset 0 0 0 1.5px var(--red)}
+.marquee{background:var(--red);color:#fff;transform:none;margin:2rem 0 0}#mq span{font:700 1.1rem Archivo,sans-serif;text-transform:none;letter-spacing:.04em}#mq span::after{color:#fff;opacity:.6}
+select,input:not([type=checkbox]){border-radius:12px}
+.chips button{transform:none;border-radius:999px;border-width:1px;font:600 .88rem Inter;text-transform:none;letter-spacing:0}.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}.chips button:hover{border-color:var(--red);color:#fff}
+.car,.why{clip-path:none;border-radius:22px;overflow:hidden}
+.car::before{display:none}.car:hover{transform:translateY(-6px);box-shadow:0 26px 44px -28px rgba(225,29,46,.55)}
+.tag{background:var(--red);color:#fff;clip-path:none;border-radius:0 0 16px 0;font:700 .7rem Inter;letter-spacing:.1em}
+[dir=rtl] .tag{clip-path:none;border-radius:0 0 0 16px}
+.car h3{font-size:1.4rem}.specs span{border-radius:999px;text-transform:none;letter-spacing:0}
+.price strong{font:800 1.9rem Archivo,sans-serif;color:var(--red)}
+.why b{font:800 2.8rem Archivo,sans-serif;-webkit-text-stroke:0;color:var(--red);opacity:.9}.why h3{font-size:1.25rem}
+#book{background:linear-gradient(180deg,#0e0e10,#17080a)}
+.form{border-radius:24px;border-top:3px solid var(--red)}
+.form label{font:600 .86rem Inter;text-transform:none;letter-spacing:0;color:#d9d9de}
+.tot dd{font:800 2rem Archivo,sans-serif;color:var(--red)}
+details{border-radius:14px;border-inline-start:0;border:1px solid var(--line)}summary{font:600 1rem Archivo,sans-serif;text-transform:none;letter-spacing:0}details[open]{border-color:var(--red)}details[open] summary{color:var(--gold)}
+.loc{border-radius:22px;border-inline-start:6px solid var(--red)}.loc h2{font-size:1.8rem}
+.terms li::marker{color:var(--red)}
+.foot a:hover{color:var(--gold)}
+
+/* ---- MAMOUN: black / orange poster look ---- */
+:root{--red:#ff7a1a;--gold:#ff9a3d}
+.brand{font-size:1.1rem;font-weight:900}.brand img{border-radius:50%}
+.tagline{flex-wrap:wrap}
+.hero h1{font-weight:900;font-size:clamp(2.2rem,5.6vw,4.2rem)}
+.btn{color:#111;font-weight:800}.btn:hover{background:#ff9a3d;box-shadow:0 14px 28px -12px rgba(255,122,26,.8)}
+.btn.out{color:var(--ink)}.btn.out:hover{background:#1a1a1d;box-shadow:inset 0 0 0 1.5px var(--red)}
+.lang button[aria-pressed=true],.chips button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#111}
+.chips button:hover{color:#fff;border-color:var(--red)}
+.tag{background:var(--red);color:#111;font-weight:800}
+.car:hover{box-shadow:0 26px 44px -28px rgba(255,122,26,.6)}
+.price{border-top:2px dashed #34343a}.price strong{color:var(--gold)}
+.marquee{background:var(--red);color:#111}#mq span::after{color:#111;opacity:.6}
+#book{background:linear-gradient(180deg,#0e0e10,#120a05)}
+.form{border-top-color:var(--red)}.loc{border-inline-start-color:var(--red)}
+.why b{color:var(--red)}
+</style>
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="#top"><img src="images/logo.png" alt="" onerror="this.remove()"><span>MAMOUN <b>AUTO RENTAL</b></span></a>
+  <nav><a href="#fleet" data-t="nav_fleet"></a><a href="#why" data-t="nav_why"></a><a href="#book" data-t="nav_book"></a><a href="#faq" data-t="nav_faq"></a><a href="#where" data-t="nav_loc"></a></nav>
+  <div class="lang" id="lang" role="group" aria-label="Langue"></div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div>
+      <span class="tagline"><span data-t="w1"></span><i></i><span data-t="w2"></span><i></i><span data-t="w3"></span></span>
+      <h1 data-t="h1"></h1>
+      <p data-t="sub"></p>
+      <div class="cta"><a class="btn" href="#fleet" data-t="cta1"></a><a class="btn out" href="#book" data-t="cta2"></a></div>
+    </div>
+    <!-- Animated scene: the car drives in, road keeps moving. Click to replay. -->
+    <div class="scene" id="scene" role="img" aria-label="MG HS">
+      <svg class="sky" id="fly" viewBox="0 0 600 340" aria-hidden="true">
+        <path id="route" d="M10 300C120 70 330 10 470 110S570 150 590 50" fill="none" stroke="#ff7a1a" stroke-width="3" stroke-dasharray="3 10" stroke-linecap="round" class="trail"/>
+        <circle cx="590" cy="50" r="7" fill="#ff7a1a"/>
+        <g><path class="plane" d="M14 0L-6-3L-12-12L-15-12L-11-2L-16-1L-18-5L-20-5L-19 0L-20 5L-18 5L-16 1L-11 2L-15 12L-12 12L-6 3Z" transform="scale(1.5)"/><animateMotion dur="5.5s" repeatCount="indefinite" rotate="auto"><mpath href="#route"/></animateMotion></g>
+      </svg>
+      <div class="pane"><img src="images/mg-hs.png" alt="MG HS"></div>
+      <span class="live" data-t="w2"></span>
+      <span class="hint" data-t="replay"></span>
+    </div>
+  </section>
+
+  <div class="marquee" aria-hidden="true"><div id="mq"></div></div>
+
+  <section id="fleet" class="wrap">
+    <h2 class="rv" data-t="fleet_t"></h2>
+    <p class="sub" data-t="fleet_p"></p>
+    <div class="chips" id="chips" role="group" aria-label="Catégorie"></div>
+    <div class="grid" id="cars"></div>
+  </section>
+
+  <section id="why" class="wrap" style="padding-top:0">
+    <h2 class="rv" data-t="why_t"></h2>
+    <div class="three">
+      <div class="why rv"><b>1</b><h3 data-t="w1"></h3><p data-t="w1p"></p></div>
+      <div class="why rv" style="--d:100ms"><b>2</b><h3 data-t="w2"></h3><p data-t="w2p"></p></div>
+      <div class="why rv" style="--d:200ms"><b>3</b><h3 data-t="w3"></h3><p data-t="w3p"></p></div>
+    </div>
+  </section>
+
+  <section id="book" class="wrap">
+    <form id="form" class="form rv" novalidate>
+      <h2 data-t="form_t"></h2>
+      <label><span data-t="name"></span><input name="name" required autocomplete="name"></label>
+      <label><span data-t="phone"></span><input name="phone" type="tel" required inputmode="tel" autocomplete="tel" placeholder="+212 6…"></label>
+      <label><span data-t="pickup"></span><select name="loc" id="loc" required></select></label>
+      <div class="two">
+        <label><span data-t="from"></span><input name="from" id="from" type="date" required></label>
+        <label><span data-t="to"></span><input name="to" id="to" type="date" required></label>
+      </div>
+      <label><span data-t="car"></span><select name="car" id="car" required></select></label>
+      <dl class="sum" aria-live="polite">
+        <div><dt data-t="days"></dt><dd id="sDays">—</dd></div>
+        <div class="tot"><dt data-t="total"></dt><dd id="sTotal">—</dd></div>
+      </dl>
+      <p class="err" id="err" role="alert" hidden></p>
+      <button class="btn wa" type="submit" data-t="send"></button>
+      <p class="small" data-t="note"></p>
+    </form>
+  </section>
+
+  <section id="faq" class="wrap cols">
+    <div class="rv"><h2 data-t="terms_t"></h2><ul class="terms" id="terms"></ul></div>
+    <div class="rv"><h2>FAQ</h2><div id="faqList"></div></div>
+  </section>
+
+  <section id="where" class="wrap" style="padding-top:0">
+    <div class="loc rv">
+      <div><h2 data-t="loc_t"></h2><p data-t="loc_p"></p></div>
+      <div class="acts"><a class="btn" id="mapBtn" target="_blank" rel="noopener" data-t="map"></a><a class="btn out" href="tel:+212770002313">+212 770 002 313</a></div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span>© 2026 MAMOUN AUTO RENTAL</span><span data-t="footer"></span>
+  <a href="tel:+212770002313">+212 770 002 313</a>
+  <a href="https://wa.me/212770002313" target="_blank" rel="noopener">WhatsApp</a>
+  <a href="https://www.instagram.com/mamounautorental/" target="_blank" rel="noopener">Instagram</a>
+</footer>
+
+<a class="fab" href="https://wa.me/212770002313" target="_blank" rel="noopener" aria-label="WhatsApp"><svg viewBox="0 0 32 32"><path d="M16 3C8.8 3 3 8.8 3 16c0 2.3.6 4.5 1.7 6.4L3 29l6.8-1.8A13 13 0 0 0 16 29c7.2 0 13-5.8 13-13S23.200 3 16 3zm0 23.700c-2 0-3.900-.6-5.600-1.600l-.4-.2-4 1 1.100-3.900-.3-.4A10.700 10.700 0 1 1 16 26.700zm5.900-8c-.3-.2-1.900-.9-2.200-1s-.5-.2-.7.2-.8 1-1 1.200-.4.200-.7.100c-.3-.2-1.400-.5-2.600-1.600-1-.9-1.600-1.900-1.800-2.200s0-.5.100-.7l.5-.5c.1-.2.200-.3.300-.5s0-.4 0-.5l-1-2.300c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.100-.8.400s-1 1-1 2.400 1 2.800 1.200 3c.1.200 2 3.100 4.900 4.300.7.300 1.200.5 1.600.6.700.2 1.300.2 1.800.1.500-.1 1.900-.8 2.200-1.500s.3-1.400.2-1.500-.3-.2-.6-.4z"/></svg></a>
+
+<script>
+/* ============ CONFIG — modifiez ici voitures, prix, lieux ============ */
+const C = {
+  wa: '212770002313',
+  map: 'https://www.google.com/maps/place/Mouni+Rent+Car/@33.6100027,-7.5027974,16z/data=!4m10!1m2!2m1!1slocation+voiture!3m6!1s0xda7cb007506854d:0xfc9a036ac82ebf86!8m2!3d33.6100027!4d-7.4932702!15sChBsb2NhdGlvbiB2b2l0dXJlkgERY2FyX3JlbnRhbF9hZ2VuY3ngAQA!16s%2Fg%2F11yz8yv666',
+  rules: { minAge: 21, years: 2, deposit: 'selon le véhicule' },
+  locs: [
+    { id:'ag', fr:'Casablanca', en:'Casablanca', ar:'الدار البيضاء' },
+    { id:'ap', fr:'Aéroport Mohammed V — transfert gratuit', en:'Mohammed V Airport — free transfer', ar:'مطار محمد الخامس — توصيل مجاني' },
+    { id:'ot', fr:'Autre ville au Maroc (livraison)', en:'Other city in Morocco (delivery)', ar:'مدينة أخرى بالمغرب (توصيل)' }
+  ],
+  // ⚠ prix indicatifs (DH/jour) à confirmer. À ajouter quand vous avez les photos : Renault Clio 5, Škoda Octavia.
+  cars: [
+    { id:'mghs', name:'MG HS', cat:'suv', price:550, seats:5, gb:'auto', fuel:'petrol', img:'images/mg-hs.png' },
+    { id:'mgzs', name:'MG ZS', cat:'suv', price:450, seats:5, gb:'auto', fuel:'petrol', img:'images/mg-zs.png' },
+    { id:'troc', name:'Volkswagen T-Roc', cat:'suv', price:600, seats:5, gb:'auto', fuel:'petrol', img:'images/troc.png' },
+    { id:'sportage', name:'Kia Sportage', cat:'suv', price:600, seats:5, gb:'auto', fuel:'diesel', img:'images/sportage.png' },
+    { id:'c5', name:'Citroën C5 Aircross', cat:'suv', price:550, seats:5, gb:'auto', fuel:'diesel', img:'images/c5-aircross.png' },
+    { id:'tucson', name:'Hyundai Tucson', cat:'suv', price:650, seats:5, gb:'auto', fuel:'diesel', img:'images/tucson.png' },
+    { id:'creta', name:'Hyundai Creta', cat:'suv', price:500, seats:5, gb:'auto', fuel:'petrol', img:'images/creta.png' },
+    { id:'golf8', name:'Volkswagen Golf 8', cat:'compact', price:450, seats:5, gb:'auto', fuel:'diesel', img:'images/golf.png' },
+    { id:'p208', name:'Peugeot 208', cat:'eco', price:330, seats:5, gb:'manual', fuel:'diesel', img:'images/peugeot208.png' },
+    { id:'corsa', name:'Opel Corsa', cat:'eco', price:320, seats:5, gb:'manual', fuel:'petrol', img:'images/corsa.png' },
+    { id:'sandero', name:'Dacia Sandero', cat:'eco', price:230, seats:5, gb:'manual', fuel:'diesel', img:'images/sandero.png' }
+  ]
+};
+const T = {
+ fr:{ nav_fleet:'Voitures', nav_why:'Pourquoi nous', nav_book:'Réserver', nav_faq:'FAQ', nav_loc:'Contact',
+  w1:'Qualité', w2:'Transferts aéroport gratuits', w3:'Service 24/7', h1:'Vos transferts aéroport, <em>gratuits</em>',
+  sub:'MAMOUN AUTO RENTAL, location de voitures de qualité à Casablanca. Livraison partout au Maroc, service 24/7.',
+  cta1:'Voir les voitures', cta2:'Réserver', replay:'Touchez pour rejouer',
+  fleet_t:'Notre flotte', fleet_p:'À partir de 230 DH par jour. Climatisation incluse.',
+  f_all:'Toutes', eco:'Économique', suv:'SUV', compact:'Compacte', sport:'Sportive', per_day:'/ jour', manual:'Manuelle', auto:'Automatique', petrol:'Essence', diesel:'Diesel', hybrid:'Hybride', seats:'{n} places', ac:'Clim', book:'Réserver',
+  why_t:'Pourquoi MAMOUN AUTO RENTAL', w1p:'Des voitures de qualité, entretenues et prêtes à partir.', w2p:'Transferts aéroport gratuits et livraison partout au Maroc.', w3p:'Un service disponible 24h/24 et 7j/7.',
+  form_t:'Votre réservation', name:'Nom complet', phone:'WhatsApp / Téléphone', pickup:'Lieu de prise en charge', from:'Date de départ', to:'Date de retour', car:'Voiture', choose:'Choisir…',
+  days:'Durée', days_n:'{n} jour(s)', total:'Total estimé', send:'Réserver via WhatsApp', err:'Choisissez une voiture et une date de retour après la date de départ.',
+  note:'Estimation. Le prix final et les frais de livraison éventuels sont confirmés sur WhatsApp.',
+  terms_t:'Conditions', dep:'selon le véhicule', t1:'<b>Âge minimum :</b> {min} ans.', t2:'<b>Permis :</b> valide depuis {y} ans minimum + CIN ou passeport.', t3:'<b>Caution :</b> {dep}, restituée au retour.', t4:'<b>Livraison :</b> possible sur demande.',
+  q:[['Comment réserver ?','Choisissez une voiture, remplissez le formulaire et envoyez-le sur WhatsApp.'],['Quels documents faut-il ?','Un permis valide et une pièce d’identité ou un passeport.'],['Livrez-vous ailleurs qu’à l’agence ?','Oui, sur demande. Précisez le lieu dans votre réservation.'],['Puis-je annuler ?','Prévenez-nous au plus tôt sur WhatsApp.']],
+  loc_t:'Nous trouver', loc_p:'Casablanca, Maroc. Livraison partout au Maroc.', map:'Voir sur Google Maps', footer:'Location de voitures de qualité — Casablanca',
+  w_head:'Demande de réservation', w_car:'Voiture', w_pick:'Lieu', w_dates:'Dates', w_days:'Durée', w_total:'Total estimé', w_client:'Client', w_tel:'Tél' },
+ en:{ nav_fleet:'Cars', nav_why:'Why us', nav_book:'Book', nav_faq:'FAQ', nav_loc:'Contact',
+  w1:'Quality', w2:'Free airport transfers', w3:'24/7 service', h1:'Your airport transfers, <em>free</em>',
+  sub:'MAMOUN AUTO RENTAL, quality car rental in Casablanca. Delivery anywhere in Morocco, 24/7 service.',
+  cta1:'See the cars', cta2:'Book', replay:'Tap to replay',
+  fleet_t:'Our fleet', fleet_p:'From 230 MAD per day. Air conditioning included.',
+  f_all:'All', eco:'Economy', suv:'SUV', compact:'Compact', sport:'Sport', per_day:'/ day', manual:'Manual', auto:'Automatic', petrol:'Petrol', diesel:'Diesel', hybrid:'Hybrid', seats:'{n} seats', ac:'A/C', book:'Book',
+  why_t:'Why MAMOUN AUTO RENTAL', w1p:'Quality cars, well kept and ready to go.', w2p:'Free airport transfers and delivery anywhere in Morocco.', w3p:'A service available 24 hours a day, 7 days a week.',
+  form_t:'Your booking', name:'Full name', phone:'WhatsApp / Phone', pickup:'Pickup location', from:'Start date', to:'Return date', car:'Car', choose:'Choose…',
+  days:'Duration', days_n:'{n} day(s)', total:'Estimated total', send:'Book via WhatsApp', err:'Pick a car and a return date after the start date.',
+  note:'Estimate. The final price and any delivery fee are confirmed on WhatsApp.',
+  terms_t:'Terms', dep:'depends on the vehicle', t1:'<b>Minimum age:</b> {min} years.', t2:'<b>Licence:</b> valid for at least {y} years + ID or passport.', t3:'<b>Deposit:</b> {dep}, refunded on return.', t4:'<b>Delivery:</b> available on request.',
+  q:[['How do I book?','Pick a car, fill in the form and send it on WhatsApp.'],['Which documents do I need?','A valid licence and an ID card or passport.'],['Do you deliver elsewhere?','Yes, on request. Mention the place in your booking.'],['Can I cancel?','Tell us as early as possible on WhatsApp.']],
+  loc_t:'Find us', loc_p:'Casablanca, Morocco. Delivery anywhere in Morocco.', map:'View on Google Maps', footer:'Quality car rental — Casablanca',
+  w_head:'Booking request', w_car:'Car', w_pick:'Pickup', w_dates:'Dates', w_days:'Duration', w_total:'Estimated total', w_client:'Client', w_tel:'Tel' },
+ ar:{ nav_fleet:'السيارات', nav_why:'لماذا نحن', nav_book:'احجز', nav_faq:'الأسئلة', nav_loc:'اتصل بنا',
+  w1:'الجودة', w2:'توصيل مجاني من المطار', w3:'خدمة 24/7', h1:'التوصيل من المطار، <em>مجاني</em>',
+  sub:'MAMOUN AUTO RENTAL كراء سيارات ذات جودة بالدار البيضاء. التوصيل إلى كل مدن المغرب وخدمة 24/7.',
+  cta1:'شاهد السيارات', cta2:'احجز', replay:'المس لإعادة التشغيل',
+  fleet_t:'أسطولنا', fleet_p:'ابتداءً من 230 درهم في اليوم. مع التكييف.',
+  f_all:'الكل', eco:'اقتصادية', suv:'SUV', compact:'مدمجة', sport:'رياضية', per_day:'/ اليوم', manual:'عادي', auto:'أوتوماتيك', petrol:'بنزين', diesel:'ديزل', hybrid:'هجينة', seats:'{n} مقاعد', ac:'مكيف', book:'احجز',
+  why_t:'لماذا MAMOUN AUTO RENTAL', w1p:'سيارات ذات جودة، مُعتنى بها وجاهزة للانطلاق.', w2p:'توصيل مجاني من المطار والتوصيل إلى كل مدن المغرب.', w3p:'خدمة متوفرة 24 ساعة على 24 و7 أيام على 7.',
+  form_t:'حجزك', name:'الاسم الكامل', phone:'واتساب / الهاتف', pickup:'مكان الاستلام', from:'تاريخ البداية', to:'تاريخ الإرجاع', car:'السيارة', choose:'اختر…',
+  days:'المدة', days_n:'{n} يوم', total:'المجموع التقريبي', send:'احجز عبر واتساب', err:'اختر سيارة وتاريخ إرجاع بعد تاريخ البداية.',
+  note:'تقدير تقريبي. السعر النهائي ورسوم التوصيل (إن وُجدت) يتم تأكيدها عبر واتساب.',
+  terms_t:'الشروط', dep:'حسب السيارة', t1:'<b>السن الأدنى:</b> {min} سنة.', t2:'<b>رخصة السياقة:</b> سارية منذ {y} سنوات على الأقل + البطاقة الوطنية أو جواز السفر.', t3:'<b>الضمان:</b> {dep}، يُسترجع عند الإرجاع.', t4:'<b>التوصيل:</b> ممكن عند الطلب.',
+  q:[['كيف أحجز؟','اختر سيارة، املأ النموذج وأرسله عبر واتساب.'],['ما الوثائق المطلوبة؟','رخصة سياقة سارية وبطاقة وطنية أو جواز سفر.'],['هل توصلون إلى مكان آخر؟','نعم، عند الطلب. حدد المكان في حجزك.'],['هل يمكنني الإلغاء؟','أخبرنا في أقرب وقت عبر واتساب.']],
+  loc_t:'موقعنا', loc_p:'الدار البيضاء، المغرب. التوصيل إلى كل مدن المغرب.', map:'عرض على خرائط جوجل', footer:'كراء سيارات ذات جودة — الدار البيضاء',
+  w_head:'طلب حجز', w_car:'السيارة', w_pick:'المكان', w_dates:'التواريخ', w_days:'المدة', w_total:'المجموع التقريبي', w_client:'الزبون', w_tel:'الهاتف' }
+};
+
+/* ============ LOGIC ============ */
+const $ = s => document.querySelector(s);
+let lang = 'fr', cat = 'all';
+const t = (k, p = {}) => String(T[lang][k] ?? k).replace(/\{(\w+)\}/g, (_, x) => p[x] ?? '');
+const money = n => n.toLocaleString(lang === 'fr' ? 'fr-FR' : 'en-US') + (lang === 'fr' ? ' DH' : lang === 'ar' ? ' درهم' : ' MAD');
+const carOf = id => C.cars.find(c => c.id === id);
+const nDays = () => { const a = new Date($('#from').value), b = new Date($('#to').value); return isNaN(a) || isNaN(b) ? 0 : Math.round((b - a) / 864e5); };
+const FALLBACK = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100"><rect width="160" height="100" fill="#e3efe1"/><path d="M26 64l12-24c2-4 5-6 10-6h64c5 0 8 2 10 6l12 24v12H26z" fill="#2e9e4f"/><path d="M52 40h56l8 16H44z" fill="#d6efd3"/><circle cx="50" cy="76" r="9" fill="#0c2a1e"/><circle cx="110" cy="76" r="9" fill="#0c2a1e"/></svg>');
+
+function applyLang() {
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-t]').forEach(e => { const v = t(e.dataset.t); e.dataset.t === 'h1' ? e.innerHTML = v : e.textContent = v; });
+  $('#lang').innerHTML = ['fr', 'en', 'ar'].map(l => `<button type="button" data-l="${l}" aria-pressed="${l === lang}">${l.toUpperCase()}</button>`).join('');
+  const r = C.rules;
+  $('#terms').innerHTML = [1, 2, 3, 4].map(i => `<li>${t('t' + i, { min: r.minAge, y: r.years, dep: t('dep') })}</li>`).join('');
+  $('#faqList').innerHTML = T[lang].q.map(q => `<details><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join('');
+  const kl = $('#loc').value, kc = $('#car').value;
+  $('#loc').innerHTML = C.locs.map(l => `<option value="${l.id}">${l[lang]}</option>`).join('');
+  if (kl) $('#loc').value = kl;
+  $('#car').innerHTML = `<option value="">${t('choose')}</option>` + C.cars.map(c => `<option value="${c.id}">${c.name}</option>`).join('');
+  if (kc) $('#car').value = kc;
+  const cats = ['all', ...new Set(C.cars.map(c => c.cat))];
+  $('#chips').innerHTML = cats.map(k => `<button type="button" data-c="${k}" aria-pressed="${k === cat}">${t(k === 'all' ? 'f_all' : k)}</button>`).join('');
+  renderCars(); calc(); observe();
+}
+function renderCars() {
+  $('#cars').innerHTML = C.cars.filter(c => cat === 'all' || c.cat === cat).map((c, i) => `
+    <article class="car rv" style="--d:${i * 90}ms">
+      <div class="ph"><span class="tag">${t(c.cat)}</span><img src="${c.img || FALLBACK}" alt="${c.name}" loading="lazy" onerror="this.onerror=null;this.src=FALLBACK"></div>
+      <div class="body"><h3>${c.name}</h3>
+        <div class="specs"><span>${t(c.gb)}</span><span>${t(c.fuel)}</span><span>${t('seats', { n: c.seats })}</span><span>${t('ac')}</span></div>
+        <div class="price"><strong>${money(c.price)}</strong> <small>${t('per_day')}</small></div>
+        <button class="btn" type="button" data-book="${c.id}">${t('book')}</button></div></article>`).join('');
+}
+function calc() {
+  const n = nDays(), car = carOf($('#car').value), ok = n > 0 && car;
+  $('#sDays').textContent = n > 0 ? t('days_n', { n }) : '—';
+  $('#sTotal').textContent = ok ? money(car.price * n) : '—';
+  return ok ? { n, car, total: car.price * n } : null;
+}
+document.addEventListener('click', e => {
+  const l = e.target.closest('[data-l]'), c = e.target.closest('[data-c]'), b = e.target.closest('[data-book]');
+  if (l) { lang = l.dataset.l; applyLang(); }
+  if (c) { cat = c.dataset.c; applyLang(); }
+  if (b) { $('#car').value = b.dataset.book; calc(); $('#book').scrollIntoView(); }
+});
+['#loc', '#car', '#from', '#to'].forEach(s => $(s).addEventListener('change', () => { if (s === '#from') $('#to').min = $('#from').value; $('#err').hidden = true; calc(); }));
+$('#form').addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target; if (!f.reportValidity()) return;
+  const r = calc(); if (!r) { $('#err').textContent = t('err'); $('#err').hidden = false; return; }
+  const fd = Object.fromEntries(new FormData(f)), loc = C.locs.find(l => l.id === fd.loc);
+  const d = v => new Date(v).toLocaleDateString(lang === 'en' ? 'en-GB' : 'fr-FR');
+  const msg = [`*MAMOUN AUTO RENTAL* — ${t('w_head')}`, '', `${t('w_car')}: ${r.car.name}`, `${t('w_pick')}: ${loc[lang]}`, `${t('w_dates')}: ${d(fd.from)} → ${d(fd.to)}`,
+    `${t('w_days')}: ${t('days_n', { n: r.n })}`, `${t('w_total')}: ${money(r.total)}`, '', `${t('w_client')}: ${fd.name.trim()}`, `${t('w_tel')}: ${fd.phone.trim()}`].join('\n');
+  window.open(`https://wa.me/${C.wa}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+});
+// replay the driving animation on click
+$('#scene').addEventListener('click', () => {
+  const s = $('#scene'); s.classList.add('again'); void s.offsetWidth; s.classList.remove('again');
+});
+let io;
+function observe() {
+  io = io || new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { threshold: .12 });
+  document.querySelectorAll('.rv:not(.in)').forEach(el => io.observe(el));
+}
+$('#mapBtn').href = C.map;
+$('#scene').addEventListener('click', () => { const s = $('#fly'); if (s.setCurrentTime) s.setCurrentTime(0); });
+$('#mq').innerHTML = Array(10).fill('<span>MAMOUN AUTO RENTAL</span><span>Free airport transfers</span>').join('');
+const today = new Date().toISOString().split('T')[0]; $('#from').min = today; $('#to').min = today;
+applyLang();
+</script>
+</body>
+</html>
